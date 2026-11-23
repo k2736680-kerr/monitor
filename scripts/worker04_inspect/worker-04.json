@@ -1,0 +1,340 @@
+[
+  {
+    "Id": "a674cc0326121a0ccd1c4f5de3753e7d28e30baa7f524046c137f7b73a4e9b78",
+    "Created": "2026-08-28T14:18:00.041150901Z",
+    "Path": "ray",
+    "Args": [
+      "start",
+      "--address=10.0.30.155:6379",
+      "--node-ip-address=10.0.30.54",
+      "--node-manager-port=18080",
+      "--object-manager-port=18081",
+      "--metrics-export-port=18082",
+      "--dashboard-agent-listen-port=52365",
+      "--dashboard-agent-grpc-port=52366",
+      "--runtime-env-agent-port=52367",
+      "--min-worker-port=24000",
+      "--max-worker-port=24199",
+      "--num-cpus=10",
+      "--num-gpus=0",
+      "--resources={\"pi_agent\":3}",
+      "--object-store-memory=3221225472",
+      "--temp-dir=/ray/tmp",
+      "--object-spilling-directory=/ray/spill",
+      "--disable-usage-stats",
+      "--block"
+    ],
+    "State": {
+      "Status": "exited",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 1,
+      "Error": "RWLayer of container a674cc0326121a0ccd1c4f5de3753e7d28e30baa7f524046c137f7b73a4e9b78 is unexpectedly nil",
+      "StartedAt": "2026-11-02T03:50:50.779736292Z",
+      "FinishedAt": "2026-11-02T12:07:16.764304525Z",
+      "Health": {
+        "Status": "unhealthy",
+        "FailingStreak": 0,
+        "Log": [
+          {
+            "Start": "2026-11-02T20:04:50.91832814+08:00",
+            "End": "2026-11-02T20:04:52.49118951+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-02T20:05:22.493973416+08:00",
+            "End": "2026-11-02T20:05:24.048766255+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-02T20:05:54.049976179+08:00",
+            "End": "2026-11-02T20:05:55.601836034+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-02T20:06:25.602981977+08:00",
+            "End": "2026-11-02T20:06:27.158444156+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-02T20:06:57.159856318+08:00",
+            "End": "2026-11-02T20:06:58.722389523+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          }
+        ]
+      }
+    },
+    "Image": "sha256:e722fa69d8971d22e08d095e68ff3e92e5168f90d5e1557f2df847b244effc2c",
+    "ResolvConfPath": "/var/lib/docker/containers/a674cc0326121a0ccd1c4f5de3753e7d28e30baa7f524046c137f7b73a4e9b78/resolv.conf",
+    "HostnamePath": "/var/lib/docker/containers/a674cc0326121a0ccd1c4f5de3753e7d28e30baa7f524046c137f7b73a4e9b78/hostname",
+    "HostsPath": "/var/lib/docker/containers/a674cc0326121a0ccd1c4f5de3753e7d28e30baa7f524046c137f7b73a4e9b78/hosts",
+    "LogPath": "/var/lib/docker/containers/a674cc0326121a0ccd1c4f5de3753e7d28e30baa7f524046c137f7b73a4e9b78/a674cc0326121a0ccd1c4f5de3753e7d28e30baa7f524046c137f7b73a4e9b78-json.log",
+    "Name": "/worker-04",
+    "RestartCount": 10,
+    "Driver": "overlayfs",
+    "Platform": "linux",
+    "MountLabel": "",
+    "ProcessLabel": "",
+    "AppArmorProfile": "docker-default",
+    "ExecIDs": null,
+    "HostConfig": {
+      "Binds": [
+        "ray-worker-data:/ray:rw"
+      ],
+      "ContainerIDFile": "",
+      "LogConfig": {
+        "Type": "json-file",
+        "Config": {
+          "max-file": "5",
+          "max-size": "100m"
+        }
+      },
+      "NetworkMode": "host",
+      "PortBindings": {},
+      "RestartPolicy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      },
+      "AutoRemove": false,
+      "VolumeDriver": "",
+      "VolumesFrom": null,
+      "ConsoleSize": [
+        0,
+        0
+      ],
+      "CapAdd": null,
+      "CapDrop": null,
+      "CgroupnsMode": "private",
+      "Dns": [],
+      "DnsOptions": [],
+      "DnsSearch": [],
+      "ExtraHosts": [],
+      "GroupAdd": null,
+      "IpcMode": "private",
+      "Cgroup": "",
+      "Links": null,
+      "OomScoreAdj": 0,
+      "PidMode": "",
+      "Privileged": false,
+      "PublishAllPorts": false,
+      "ReadonlyRootfs": false,
+      "SecurityOpt": null,
+      "UTSMode": "",
+      "UsernsMode": "",
+      "ShmSize": 4294967296,
+      "Runtime": "runc",
+      "Isolation": "",
+      "CpuShares": 0,
+      "Memory": 15032385536,
+      "NanoCpus": 11000000512,
+      "CgroupParent": "",
+      "BlkioWeight": 0,
+      "BlkioWeightDevice": null,
+      "BlkioDeviceReadBps": null,
+      "BlkioDeviceWriteBps": null,
+      "BlkioDeviceReadIOps": null,
+      "BlkioDeviceWriteIOps": null,
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpuRealtimePeriod": 0,
+      "CpuRealtimeRuntime": 0,
+      "CpusetCpus": "",
+      "CpusetMems": "",
+      "Devices": null,
+      "DeviceCgroupRules": null,
+      "DeviceRequests": null,
+      "MemoryReservation": 0,
+      "MemorySwap": 15032385536,
+      "MemorySwappiness": null,
+      "OomKillDisable": null,
+      "PidsLimit": null,
+      "Ulimits": [
+        {
+          "Name": "nofile",
+          "Hard": 65536,
+          "Soft": 65536
+        }
+      ],
+      "CpuCount": 0,
+      "CpuPercent": 0,
+      "IOMaximumIOps": 0,
+      "IOMaximumBandwidth": 0,
+      "MaskedPaths": [
+        "/proc/acpi",
+        "/proc/asound",
+        "/proc/interrupts",
+        "/proc/kcore",
+        "/proc/keys",
+        "/proc/latency_stats",
+        "/proc/sched_debug",
+        "/proc/scsi",
+        "/proc/timer_list",
+        "/proc/timer_stats",
+        "/sys/devices/virtual/powercap",
+        "/sys/firmware",
+        "/sys/devices/system/cpu/cpu0/thermal_throttle",
+        "/sys/devices/system/cpu/cpu1/thermal_throttle",
+        "/sys/devices/system/cpu/cpu2/thermal_throttle",
+        "/sys/devices/system/cpu/cpu3/thermal_throttle",
+        "/sys/devices/system/cpu/cpu4/thermal_throttle",
+        "/sys/devices/system/cpu/cpu5/thermal_throttle",
+        "/sys/devices/system/cpu/cpu6/thermal_throttle",
+        "/sys/devices/system/cpu/cpu7/thermal_throttle",
+        "/sys/devices/system/cpu/cpu8/thermal_throttle",
+        "/sys/devices/system/cpu/cpu9/thermal_throttle",
+        "/sys/devices/system/cpu/cpu10/thermal_throttle",
+        "/sys/devices/system/cpu/cpu11/thermal_throttle"
+      ],
+      "ReadonlyPaths": [
+        "/proc/bus",
+        "/proc/fs",
+        "/proc/irq",
+        "/proc/sys",
+        "/proc/sysrq-trigger"
+      ],
+      "Init": true
+    },
+    "Storage": {
+      "RootFS": {
+        "Snapshot": {
+          "Name": "overlayfs"
+        }
+      }
+    },
+    "Mounts": [
+      {
+        "Type": "volume",
+        "Name": "ray-worker-data",
+        "Source": "/var/lib/docker/volumes/ray-worker-data/_data",
+        "Destination": "/ray",
+        "Driver": "local",
+        "Mode": "rw",
+        "RW": true,
+        "Propagation": ""
+      }
+    ],
+    "Config": {
+      "Hostname": "worker-04",
+      "Domainname": "",
+      "User": "ray",
+      "AttachStdin": false,
+      "AttachStdout": true,
+      "AttachStderr": true,
+      "Tty": false,
+      "OpenStdin": false,
+      "StdinOnce": false,
+      "Env": [
+        "RAY_ADDRESS=10.0.30.155:6379",
+        "RAY_USAGE_STATS_ENABLED=0",
+        "TZ=Asia/Shanghai",
+        "HOME=/ray/home",
+        "PATH=/home/ray/anaconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/nvidia/bin",
+        "LC_ALL=C.UTF-8",
+        "LANG=C.UTF-8",
+        "LD_LIBRARY_PATH=:/usr/local/nvidia/lib64",
+        "PYTHONUNBUFFERED=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ],
+      "Cmd": [
+        "ray",
+        "start",
+        "--address=10.0.30.155:6379",
+        "--node-ip-address=10.0.30.54",
+        "--node-manager-port=18080",
+        "--object-manager-port=18081",
+        "--metrics-export-port=18082",
+        "--dashboard-agent-listen-port=52365",
+        "--dashboard-agent-grpc-port=52366",
+        "--runtime-env-agent-port=52367",
+        "--min-worker-port=24000",
+        "--max-worker-port=24199",
+        "--num-cpus=10",
+        "--num-gpus=0",
+        "--resources={\"pi_agent\":3}",
+        "--object-store-memory=3221225472",
+        "--temp-dir=/ray/tmp",
+        "--object-spilling-directory=/ray/spill",
+        "--disable-usage-stats",
+        "--block"
+      ],
+      "Healthcheck": {
+        "Test": [
+          "CMD-SHELL",
+          "ray status --address=\"${RAY_ADDRESS}\" >/dev/null 2>&1"
+        ],
+        "Interval": 30000000000,
+        "Timeout": 10000000000,
+        "StartPeriod": 60000000000,
+        "Retries": 5
+      },
+      "Image": "ray-cluster:2.58.0-py311-cpu",
+      "Volumes": null,
+      "WorkingDir": "/workspace",
+      "Entrypoint": null,
+      "Labels": {
+        "com.docker.compose.config-hash": "c8501f03207b6db3826db709d7dd91588cd2e5691905703e6664aed4e5e19cd8",
+        "com.docker.compose.container-number": "1",
+        "com.docker.compose.depends_on": "",
+        "com.docker.compose.image": "sha256:e722fa69d8971d22e08d095e68ff3e92e5168f90d5e1557f2df847b244effc2c",
+        "com.docker.compose.image.builder": "classic",
+        "com.docker.compose.oneoff": "False",
+        "com.docker.compose.project": "ray-worker",
+        "com.docker.compose.project.config_files": "/data/stacks/ray/worker/compose.yaml",
+        "com.docker.compose.project.working_dir": "/data/stacks/ray/worker",
+        "com.docker.compose.replace": "worker-04",
+        "com.docker.compose.service": "ray-worker",
+        "com.docker.compose.version": "5.5.0",
+        "io.ray.ray-commit": "cec0a091b12675bbf101cf8a350c8706107baee1",
+        "io.ray.ray-version": "2.58.0",
+        "org.opencontainers.image.version": "22.04"
+      },
+      "StopTimeout": 30
+    },
+    "NetworkSettings": {
+      "SandboxID": "",
+      "SandboxKey": "",
+      "Ports": {},
+      "Networks": {
+        "host": {
+          "IPAMConfig": null,
+          "Links": null,
+          "Aliases": null,
+          "DriverOpts": null,
+          "GwPriority": 0,
+          "NetworkID": "2d01dce5af53cc49dbe4f60f98ca093de9a29f57fb8349ff0ed1580460cd47de",
+          "EndpointID": "",
+          "Gateway": "",
+          "IPAddress": "",
+          "MacAddress": "",
+          "IPPrefixLen": 0,
+          "IPv6Gateway": "",
+          "GlobalIPv6Address": "",
+          "GlobalIPv6PrefixLen": 0,
+          "DNSNames": null
+        }
+      }
+    },
+    "ImageManifestDescriptor": {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:e722fa69d8971d22e08d095e68ff3e92e5168f90d5e1557f2df847b244effc2c",
+      "size": 2756,
+      "annotations": {
+        "io.containerd.image.name": "docker.io/library/ray-cluster:2.58.0-py311-cpu",
+        "org.opencontainers.image.ref.name": "2.58.0-py311-cpu"
+      },
+      "platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      }
+    }
+  }
+]

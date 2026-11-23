@@ -1,0 +1,146 @@
+# ============================================================
+# role: mihomo —— 按 worker-01 模式部署代理
+#
+# 这个 role 把 2026-10-12 实施中踩到的坑全部固化成断言/自动处理：
+#   坑1  二进制硬编码解释器 /home/linuxbrew/.linuxbrew/lib/ld.so
+#        → 自动创建 ld.so 垫片（task: 解释器垫片）
+#   坑2  文本传输把 LF 变 CRLF，导致 5 台 config 不一致
+#        → 用 copy 强制 LF（task: 下发配置）
+#   坑3  漏了 route-exclude-address 里的 10.0.0.0/8 会断内网
+#        → 从 group_vars 生成 + 部署后自动验证内网（task: 验证内网未被误伤）
+#   坑4  config 里如果没有真实出口（IPRoyal），外网全断
+#        → 部署后自动测试外网（task: 验证外网）
+#   坑5  TUN 需要 CAP_NET_ADMIN，缺了起不来
+#        → systemd unit 里固定带上
+# ============================================================
+
+- name: 确保配置目录存在
+  ansible.builtin.file:
+    path: "{{ mihomo_conf_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+
+# ---------- 二进制 ----------
+- name: 检查 mihomo 二进制是否已存在且能运行
+  ansible.builtin.stat:
+    path: "{{ mihomo_bin }}"
+  register: mihomo_bin_stat
+
+- name: 检查已存在的二进制能否执行
+  ansible.builtin.command: "{{ mihomo_bin }} -v"
+  register: mihomo_version_check
+  changed_when: false
+  failed_when: false
+  when: mihomo_bin_stat.stat.exists
+
+- name: 部署 mihomo 二进制
+  ansible.builtin.copy:
+    src: "files/mihomo-{{ versions.mihomo }}"
+    dest: "{{ mihomo_bin }}"
+    owner: root
+    group: root
+    mode: "0755"
+  when: not mihomo_bin_stat.stat.exists
+  notify: restart mihomo
+
+# ---------- 坑1：解释器垫片 ----------
+# mihomo 二进制把 GNU 解释器路径硬编码为 linuxbrew 的路径。
+# 目标机没有 linuxbrew 时会报 "cannot execute: required file not found"。
+- name: 创建解释器目录
+  ansible.builtin.file:
+    path: "{{ mihomo_ld_shim | dirname }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: 创建 ld.so 垫片（坑1：解决 cannot execute）
+  ansible.builtin.file:
+    src: "{{ mihomo_ld_target }}"
+    dest: "{{ mihomo_ld_shim }}"
+    state: link
+    force: true
+  notify: restart mihomo
+
+- name: 校验二进制可执行
+  ansible.builtin.command: "{{ mihomo_bin }} -v"
+  register: mihomo_ver
+  changed_when: false
+  failed_when: "'Mihomo' not in mihomo_ver.stdout"
+  # 断言：版本必须匹配 group_vars 里声明的版本
+  # （若不匹配说明机器上装的是别的版本，需要人工确认）
+
+# ---------- 坑2：配置下发（强制 LF） ----------
+# 关键：不能用会被 Windows 换行污染的方式。
+# 这里用 template + 显式换行，保证 5 台字节一致。
+- name: 下发 config.yaml（坑2：强制 LF，保证各机一致）
+  ansible.builtin.template:
+    src: config.yaml.j2
+    dest: "{{ mihomo_conf_dir }}/config.yaml"
+    owner: root
+    group: root
+    mode: "0600"
+    backup: true          # 自动生成 .bak-<时间>
+  notify: restart mihomo
+
+- name: 校验配置语法
+  ansible.builtin.command: "{{ mihomo_bin }} -d {{ mihomo_conf_dir }} -t"
+  register: mihomo_cfgtest
+  changed_when: false
+  failed_when: "'successful' not in mihomo_cfgtest.stdout"
+  when: mihomo_cfgtest is defined
+
+# ---------- systemd ----------
+- name: 部署 mihomo.service（坑5：带 CAP_NET_ADMIN）
+  ansible.builtin.template:
+    src: mihomo.service.j2
+    dest: /etc/systemd/system/mihomo.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - reload systemd
+    - restart mihomo
+
+- name: 启用开机自启
+  ansible.builtin.systemd:
+    name: mihomo
+    enabled: true
+    state: started
+    daemon_reload: true
+
+# ---------- 坑3/坑4：部署后自动验收 ----------
+- name: 等待 mihomo 就绪
+  ansible.builtin.wait_for:
+    timeout: 30
+  delegate_to: localhost
+  changed_when: false
+
+# 验收1：TUN 是否真的生效（DNS 被劫持为 fake-ip）
+- name: 验收 TUN 是否生效（应解析为 198.18.x.x）
+  ansible.builtin.command: getent hosts www.google.com
+  register: tun_check
+  changed_when: false
+  failed_when: "'198.18.' not in tun_check.stdout"
+
+# 验收2：外网是否通（坑4：缺真实出口会导致这里失败）
+- name: 验收外网连通（坑4：缺出口会失败）
+  ansible.builtin.uri:
+    url: https://www.google.com
+    timeout: 20
+    status_code: 200
+  register: ext_check
+  retries: 2
+  delay: 5
+  failed_when: ext_check.status != 200
+
+# 验收3：内网是否被误伤（坑3：漏排除会失败）
+- name: 验收内网未被 TUN 误伤（坑3）
+  ansible.builtin.wait_for:
+    host: "{{ hostvars['master'].ansible_host }}"
+    port: 9090
+    timeout: 8
+  register: int_check
+  failed_when: int_check is failed

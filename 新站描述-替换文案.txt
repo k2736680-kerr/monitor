@@ -1,0 +1,7 @@
+新站状态页 Description —— 修改后请整段替换（直接复制本文件全部内容即可）
+
+魔样全部业务、AI 服务、业务 API 与基础服务的实时可用性总览。
+
+数据来自自建探针 **uptime.moyoung.com**，故障和恢复将通过钉钉通知。
+
+[查看任务总览](https://uptime.moyoung.com/upload/monitor-overview.html)  [查看 Grafana 数据大屏](http://10.0.30.155:3002/d/site-monitoring-overview/c92fdbf)  [进入探针管理](https://uptime.moyoung.com/dashboard)

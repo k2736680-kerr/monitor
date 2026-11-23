@@ -1,0 +1,85 @@
+# ============================================================
+# 单一事实来源（Single Source of Truth）
+#
+# 加一台新节点，只需要改这一个文件：
+#   1. 在 warehouse_nodes 下加一行
+#   2. 在 warehouse_shards 下加一个 shard 序号
+# 然后跑 ansible-playbook site.yml
+# ============================================================
+
+all:
+  children:
+
+    # ---------- 计算/存储节点（worker-01 ~ 05） ----------
+    warehouse_nodes:
+      hosts:
+        worker-01:
+          ansible_host: 10.0.30.50
+          ch_shard: "01"
+        worker-02:
+          ansible_host: 10.0.30.52
+          ch_shard: "02"
+        worker-03:
+          ansible_host: 10.0.30.53
+          ch_shard: "03"
+        worker-04:
+          ansible_host: 10.0.30.54
+          ch_shard: "04"
+        worker-05:
+          ansible_host: 10.0.30.55
+          ch_shard: "05"
+        # ---- 加新节点就在这里加 ----
+        # worker-06:
+        #   ansible_host: 10.0.30.56
+        #   ch_shard: "06"
+
+    # ---------- 主控/监控机 ----------
+    monitoring_master:
+      hosts:
+        master:
+          ansible_host: 10.0.30.155
+
+  vars:
+    # ---- 账号 ----
+    ansible_user: hadoop
+    ansible_password: "hdfs@100.com"
+    ansible_become_password: "hdfs@100.com"
+    ansible_become_method: sudo
+
+    # ---- 集群拓扑（ClickHouse remote_servers 由这个列表生成） ----
+    # 这样 5 台写的是同一个列表，不会再有"手改漏了一台"
+    warehouse_shards:
+      - { shard: "01", host: "10.0.30.50", name: "worker-01" }
+      - { shard: "02", host: "10.0.30.52", name: "worker-02" }
+      - { shard: "03", host: "10.0.30.53", name: "worker-03" }
+      - { shard: "04", host: "10.0.30.54", name: "worker-04" }
+      - { shard: "05", host: "10.0.30.55", name: "worker-05" }
+
+    # ---- 版本（集中管理，升级只改这里） ----
+    versions:
+      clickhouse: "26.6.1.1193"
+      mihomo: "1.19.32"
+      node_exporter: "v1.9.1"
+      ray_image: "ray-cluster:2.58.0-py311-cpu"
+
+    # ---- Ray ----
+    ray_head_ip: "10.0.30.155"
+    ray_head_port: 6379
+
+    # ---- 代理（155 为上游） ----
+    mihomo_upstream_host: "10.0.30.155"
+    mihomo_upstream_port: 17887
+
+    # ---- 内网必须直连的网段（防止 TUN 误伤） ----
+    mihomo_tun_exclude:
+      - "192.168.0.0/16"
+      - "172.16.0.0/12"
+      - "100.64.0.0/10"
+      - "10.0.0.0/8"
+
+    # ---- 路径 ----
+    mihomo_conf_dir: "/etc/mihomo"
+    mihomo_bin: "/opt/mihomo/mihomo"
+    # 二进制硬编码的解释器路径（必须存在，否则 cannot execute）
+    mihomo_ld_shim: "/home/linuxbrew/.linuxbrew/lib/ld.so"
+    mihomo_ld_target: "/lib64/ld-linux-x86-64.so.2"

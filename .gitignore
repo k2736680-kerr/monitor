@@ -1,0 +1,36 @@
+# IDE / OS
+.workbuddy/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local archives / one-off dumps (keep docs, not bulk backups)
+_archive_*/
+backup-*/
+_acl-recovery/
+_sql_test/
+_tmp_*.json
+
+# One-off probe scratch (keep dated check/fix scripts + docs)
+_tmp_*.py
+_probe*.py
+_ssh_*.py
+_via*.py
+_calib.py
+_diag_*.py
+_final_verify.py
+_scan_full.py
+_verify_lima.py
+
+# Local secrets if any appear
+.env
+*.secret.env
+secrets/

@@ -1,0 +1,64 @@
+# ============================================================
+# warehouse 集群 —— Ansible 汇总入口
+#
+# 用法：
+#   全量收敛（幂等，可重复跑）      ansible-playbook site.yml
+#   只加一台新节点                  ansible-playbook site.yml --limit worker-06
+#   先干跑看不改                    ansible-playbook site.yml --check --diff
+#   只更新某一块                    ansible-playbook site.yml --tags mihomo
+#
+# 设计原则：
+#   1. 幂等 —— 跑 N 次结果与跑 1 次相同
+#   2. 配置来自 git，不手改远端文件
+#   3. 需要改动的文件先自动备份
+# ============================================================
+
+- name: 所有节点的基础环境
+  hosts: warehouse_nodes
+  become: true
+  roles:
+    - role: common
+      tags: [common, always]
+
+- name: Docker 运行时
+  hosts: warehouse_nodes
+  become: true
+  roles:
+    - role: docker
+      tags: [docker]
+
+- name: mihomo 代理（按 worker-01 模式）
+  hosts: warehouse_nodes
+  become: true
+  roles:
+    - role: mihomo
+      tags: [mihomo, proxy]
+
+- name: ClickHouse（含集群拓扑同步）
+  hosts: warehouse_nodes
+  become: true
+  roles:
+    - role: clickhouse
+      tags: [clickhouse, ch]
+
+- name: 监控采集器
+  hosts: warehouse_nodes
+  become: true
+  roles:
+    - role: node-exporter
+      tags: [monitoring]
+
+- name: Ray worker
+  hosts: warehouse_nodes
+  become: true
+  roles:
+    - role: ray-worker
+      tags: [ray]
+
+# 155 主控侧：把新节点登记进 Prometheus
+- name: 主控侧登记
+  hosts: monitoring_master
+  become: true
+  roles:
+    - role: prometheus-register
+      tags: [monitoring, register]
