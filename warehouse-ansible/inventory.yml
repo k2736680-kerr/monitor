@@ -12,48 +12,57 @@ all:
 
     # ---------- 计算/存储节点（worker-01 ~ 05） ----------
     warehouse_nodes:
+      vars:
+        ansible_ssh_common_args: "-o ProxyJump=warehouse-master"
       hosts:
         worker-01:
-          ansible_host: 10.0.30.50
+          ansible_host: 10.0.30.2
+          ansible_private_key_file: "~/.ssh/warehouse-production/worker-01_ed25519"
           ch_shard: "01"
         worker-02:
-          ansible_host: 10.0.30.52
+          ansible_host: 10.0.30.3
+          ansible_private_key_file: "~/.ssh/warehouse-production/worker-02_ed25519"
           ch_shard: "02"
         worker-03:
-          ansible_host: 10.0.30.53
+          ansible_host: 10.0.30.4
+          ansible_private_key_file: "~/.ssh/warehouse-production/worker-03_ed25519"
           ch_shard: "03"
         worker-04:
-          ansible_host: 10.0.30.54
+          ansible_host: 10.0.30.5
+          ansible_private_key_file: "~/.ssh/warehouse-production/worker-04_ed25519"
           ch_shard: "04"
         worker-05:
-          ansible_host: 10.0.30.55
+          ansible_host: 10.0.30.6
+          ansible_private_key_file: "~/.ssh/warehouse-production/worker-05_ed25519"
           ch_shard: "05"
+        worker-06:
+          ansible_host: 10.0.30.7
+          ansible_private_key_file: "~/.ssh/warehouse-production/worker-06_ed25519"
+          ch_shard: "06"
         # ---- 加新节点就在这里加 ----
-        # worker-06:
-        #   ansible_host: 10.0.30.56
-        #   ch_shard: "06"
+        # TARGET remap 01-05 later: .50→.2 .52→.3 .53→.4 .54→.5 .55→.6
 
     # ---------- 主控/监控机 ----------
     monitoring_master:
       hosts:
         master:
           ansible_host: 10.0.30.155
+          ansible_private_key_file: "~/.ssh/warehouse-production/master_ed25519"
 
   vars:
     # ---- 账号 ----
     ansible_user: hadoop
-    ansible_password: "hdfs@100.com"
-    ansible_become_password: "hdfs@100.com"
     ansible_become_method: sudo
 
     # ---- 集群拓扑（ClickHouse remote_servers 由这个列表生成） ----
     # 这样 5 台写的是同一个列表，不会再有"手改漏了一台"
     warehouse_shards:
-      - { shard: "01", host: "10.0.30.50", name: "worker-01" }
-      - { shard: "02", host: "10.0.30.52", name: "worker-02" }
-      - { shard: "03", host: "10.0.30.53", name: "worker-03" }
-      - { shard: "04", host: "10.0.30.54", name: "worker-04" }
-      - { shard: "05", host: "10.0.30.55", name: "worker-05" }
+      - { shard: "01", host: "10.0.30.2", name: "worker-01" }
+      - { shard: "02", host: "10.0.30.3", name: "worker-02" }
+      - { shard: "03", host: "10.0.30.4", name: "worker-03" }
+      - { shard: "04", host: "10.0.30.5", name: "worker-04" }
+      - { shard: "05", host: "10.0.30.6", name: "worker-05" }
+      - { shard: "06", host: "10.0.30.7", name: "worker-06" }
 
     # ---- 版本（集中管理，升级只改这里） ----
     versions:

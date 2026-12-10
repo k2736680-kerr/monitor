@@ -105,7 +105,7 @@ echo hdfs@100.com | sudo -S systemctl enable --now clickhouse-server
 | 东西 | 为什么不用装 |
 |---|---|
 | **Mihomo / clash** | 只跑在 155 上，宿主机级代理，与集群节点无关（见 §4） |
-| Windows exporter | 那是 `10.0.20.201` Windows 机器的事 |
+| Windows exporter | 那是 `10.0.10.13` Windows 机器的事（原 `10.0.20.201`，2026-11-26 已迁） |
 | Prometheus / Grafana / Uptime Kuma | 全在 155 上，节点只是被采集方 |
 
 ---

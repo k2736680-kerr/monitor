@@ -24,7 +24,7 @@
 | ① HyperDX | 日志监控（噪声最大） | HyperDX + OTel Collector + ClickHouse + MongoDB | 阈值=1条即告警 |
 | ② Grafana | 偏硬件资源（CPU/内存/磁盘/离线） | Prometheus + Grafana Unified Alerting | 规则覆盖面误报 |
 | ├ 生产 `prod-*` | 仅 10.0.10.200 / 10.0.10.3 | 同上 | → 魔样生产告警群 |
-| └ 非生产 `moyoung-*` | 10.0.80.220 / 10.0.20.201 | 同上 | → 魔样集群告警群 |
+| └ 非生产 `moyoung-*` | 10.0.80.220 / 10.0.10.13 | 同上 | → 魔样集群告警群 |
 | ③ Uptime Kuma | 生产服务拨测（20 项，活跃 17） | Uptime Kuma @ `uptime.moyoung.com`（阿里云） | 链路抖动自动恢复 |
 | ④ warehouse | 计算集群（Ray/CH/node）监控 | 同 ②③，按 cluster/job 区分 | — |
 
@@ -35,11 +35,15 @@
 | 角色 | 主机名 | IP |
 |---|---|---|
 | 主节点/面板中心 | nuc | `10.0.30.155` |
-| worker-01 | worker-01 | `10.0.30.50` |
-| worker-02 | worker-02 | `10.0.30.52` |
-| worker-03 | worker-03 | `10.0.30.53` |
-| worker-04 | worker-04 | `10.0.30.54` |
-| worker-05 | worker-05 | `10.0.30.55` |
+| worker-01 | worker-01 | `10.0.30.2` |
+| worker-02 | worker-02 | `10.0.30.3` |
+| worker-03 | worker-03 | `10.0.30.4` |
+| worker-04 | worker-04 | `10.0.30.5` |
+| worker-05 | worker-05 | `10.0.30.6` |
+| worker-06 | worker-06 | `10.0.30.7`（原 `10.0.30.171`，2026-12-07 已切） |
+
+> IP 改造计划（01~05 待切）：`.50→.2` `.52→.3` `.53→.4` `.54→.5` `.55→.6`；master `.155` 不动。详见 bot memory/warehouse-ip-rollout-plan.md。
+
 
 ---
 
